@@ -1,0 +1,23 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SaveSlot" src="project://database/Assets/UI/Components/SaveSlot.uxml?fileID=9197481963319205126&amp;guid=219db31612e524089a6dbad46bebe259&amp;type=3#SaveSlot"/>
+    <Style src="project://database/Assets/UI/Styles/LoadGame.uss?fileID=7433441132597879392&amp;guid=2b69a2cdbd09d4dfcae0864553f30af0&amp;type=3#LoadGame"/>
+    <ui:VisualElement name="load-screen" class="load-screen" style="flex-grow: 1;">
+        <ui:Label text="LOAD GAME" name="load-title" class="load-title"/>
+        <ui:ScrollView name="slots-scroll" mode="Horizontal" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" class="slots-scroll">
+            <ui:Instance template="SaveSlot"/>
+            <ui:Instance template="SaveSlot"/>
+            <ui:Instance template="SaveSlot" class="save-slot--empty"/>
+            <ui:Instance template="SaveSlot" class="save-slot--empty"/>
+        </ui:ScrollView>
+        <ui:VisualElement name="control-hints" class="control-hints">
+            <ui:VisualElement name="hint-item" class="hint-item">
+                <ui:VisualElement name="hint-icon" class="hint-icon hint-icon-mouse"/>
+                <ui:Label text="Select" name="label" class="hint-text" style="color: var(--color-white_2);"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="hint-item" class="hint-item">
+                <ui:VisualElement name="hint-icon" class="hint-icon hint-icon-esc"/>
+                <ui:Label text="Back" name="label" class="hint-text" style="color: var(--color-white_2);"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

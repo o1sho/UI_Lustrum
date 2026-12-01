@@ -1,0 +1,342 @@
+@import url("project://database/Assets/UI/Styles/Variables.uss?fileID=7433441132597879392&guid=b19c46dac7a854646b2b38a97b4e7cdc&type=3#Variables");
+
+.save-slot {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=1277871743&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_1");
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}
+
+.slot-title {
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 40px;
+    -unity-text-align: middle-center;
+    color: var(--color-gray_3);
+    margin-top: 60px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.slot-info {
+    height: 126px;
+    width: 448px;
+    margin-top: 32px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.slot-info-title {
+    align-items: flex-start;
+    align-self: flex-start;
+    justify-content: center;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/IBMPlexSansRegular%20SDF.asset?fileID=11400000&guid=b1153486df8d54a9fadd23fd2e641b7a&type=2#IBMPlexSansRegular SDF");
+    font-size: 22px;
+    color: var(--color-gray_1);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.slot-info-value {
+    align-items: flex-start;
+    align-self: flex-start;
+    justify-content: center;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 28px;
+    color: var(--color-gray_3);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.slot-meta-row {
+    align-items: stretch;
+    align-content: stretch;
+    justify-content: space-between;
+    flex-direction: row;
+    margin-top: 32px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 40px;
+    padding-bottom: 0;
+    padding-left: 40px;
+    width: 448px;
+}
+
+.slot-meta-text {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/IBMPlexSansRegular%20SDF.asset?fileID=11400000&guid=b1153486df8d54a9fadd23fd2e641b7a&type=2#IBMPlexSansRegular SDF");
+    font-size: 16px;
+    color: var(--color-gray_3);
+}
+
+.slot-preview {
+    width: 364px;
+    height: 245px;
+    margin-top: 19px;
+    background-image: url("project://database/Assets/UI/Assets/Frames/preview_1.png?fileID=21300000&guid=4cb2bdeba36d0492c9fb8bbe90014020&type=3#preview_1");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 0;
+}
+
+.save-slot:hover {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=-6601167166257013453&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_0");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.save-slot:focus {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=-6601167166257013453&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_0");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.save-slot:hover .slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 1;
+}
+
+.save-slot:focus .slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 1;
+}
+
+.save-slot--empty {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=362237086&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_2");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    opacity: 0.4;
+}
+
+.save-slot--empty .slot-info {
+    height: 126px;
+    width: 448px;
+    margin-top: 32px;
+    padding-left: 40px;
+    padding-right: 40px;
+    display: none;
+}
+
+.save-slot--empty .slot-preview {
+    width: 364px;
+    height: 245px;
+    margin-top: 19px;
+    background-image: url("project://database/Assets/UI/Assets/Frames/preview_1.png?fileID=21300000&guid=4cb2bdeba36d0492c9fb8bbe90014020&type=3#preview_1");
+    -unity-background-scale-mode: scale-and-crop;
+    display: none;
+}
+
+.save-slot--empty:hover {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=362237086&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_2");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    opacity: 0.4;
+}
+
+.save-slot--empty:focus {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=362237086&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_2");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    opacity: 0.4;
+}
+
+.save-slot--empty:hover .slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 0;
+}
+
+.save-slot--empty:focus .slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 0;
+}
+
+.load-screen {
+}
+
+.load-title {
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 48px;
+    color: var(--color-black_1);
+    -unity-text-align: lower-center;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 48px;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    height: 204px;
+}
+
+.slots-scroll {
+    margin-left: 220px;
+}

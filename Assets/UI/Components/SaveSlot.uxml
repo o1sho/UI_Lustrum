@@ -1,0 +1,25 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/LoadGame.uss?fileID=7433441132597879392&amp;guid=2b69a2cdbd09d4dfcae0864553f30af0&amp;type=3#LoadGame"/>
+    <ui:Button text="" name="save-slot" selectable="true" class="save-slot">
+        <ui:Label text="CASE FILE 1" name="slot-title" class="slot-title"/>
+        <ui:VisualElement name="slot-info" class="slot-info">
+            <ui:VisualElement name="progress">
+                <ui:Label text="Progress:" name="progress-title" class="slot-info-title"/>
+                <ui:Label text="DAY 2" name="progress-value" class="slot-info-value"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="separator" style="height: 16px;"/>
+            <ui:VisualElement name="location">
+                <ui:Label text="Location:" name="location-title" class="slot-info-title"/>
+                <ui:Label text="RAILWAY PLATFORM" name="progress-value" class="slot-info-value"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="slot-meta-row" class="slot-meta-row">
+            <ui:Label text="Autosave" name="slot-type" class="slot-meta-text"/>
+            <ui:Label text="5/26/2026, 4:09 PM" name="slot-date" class="slot-meta-text"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="slot-preview">
+            <ui:VisualElement name="slot-image" class="slot-preview"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="slot-star" enabled="true" class="slot-star"/>
+    </ui:Button>
+</ui:UXML>

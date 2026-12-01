@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Styles/Settings.uss?fileID=7433441132597879392&amp;guid=90d05921d5651487abe2edff74aec2c9&amp;type=3#Settings"/>
     <Style src="project://database/Assets/UI/Styles/Common.uss?fileID=7433441132597879392&amp;guid=fec5d27d5d0d449cf8e3e14b41baef28&amp;type=3#Common"/>
-    <ui:VisualElement name="settings-screen" class="settings-screen" style="flex-grow: 1;">
+    <ui:VisualElement name="settings-screen" class="settings-screen">
         <ui:VisualElement name="settings-panel" style="background-image: url(&quot;project://database/Assets/UI/Assets/Frames/SettingBGPanel.png?fileID=21300000&amp;guid=75fc74cbddc1c44feb5ff6705cc40b26&amp;type=3#SettingBGPanel&quot;); position: absolute; -unity-background-scale-mode: stretch-to-fill; background-size: 100% 100%; width: 1360px; height: 888px; background-position-y: center; background-position-x: center;"/>
         <ui:VisualElement name="top-container" class="settings-top-container">
             <ui:Label text="SETTINGS" name="title" class="settings-title"/>
