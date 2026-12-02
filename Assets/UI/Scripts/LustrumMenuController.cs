@@ -14,10 +14,25 @@ public class LustrumMenuController : MonoBehaviour
     [SerializeField] private float loadGameY = -25f;
     [SerializeField] private float cameraSmoothTime = 0.25f;
 
+    [Header("Load Game")]
+    [SerializeField] private VisualTreeAsset saveSlotTemplate;
+    [SerializeField] private Sprite testSavePreview;
+    [SerializeField] private int totalSaveSlots = 10;
+
+    private struct SaveSlotData
+    {
+        public string Day;
+        public string Location;
+        public string SaveType;
+        public string Date;
+        public Sprite Preview;
+    }
+
     private UIDocument _uiDocument;
     private VisualElement _screenMain;
     private VisualElement _screenSettings;
     private VisualElement _screenLoadGame;
+    private ScrollView _slotsScroll;
 
     // Память фокуса для главного меню
     private Button _btnResume;
@@ -48,18 +63,22 @@ public class LustrumMenuController : MonoBehaviour
     {
         var root = _uiDocument.rootVisualElement;
 
-        // 1. Находим корневые экраны (screen-load-game пока может быть null — это безопасно)
+        // 1. Находим корневые экраны (подхватит и view-load, и screen-load-game)
         _screenMain = root.Q<VisualElement>("screen-main");
         _screenSettings = root.Q<VisualElement>("screen-settings");
-        _screenLoadGame = root.Q<VisualElement>("screen-load-game");
+        _screenLoadGame = root.Q<VisualElement>("view-load") ?? root.Q<VisualElement>("screen-load-game");
+        _slotsScroll = _screenLoadGame?.Q<ScrollView>("slots-scroll");
 
-        // 2. Включаем Focus Follows Hover для всех кнопок и будущих карточек сохранений
+        // Генерируем 10 слотов ДО SetupHoverFocus, чтобы на них тоже повесился hover-фокус
+        PopulateSaveSlots();
+
+        // 2. Включаем Focus Follows Hover для всех кнопок (включая сгенерированные слоты)
         SetupHoverFocus(root);
 
-        // 3. Кнопки главного меню (запоминаем, откуда ушли, для красивого возврата фокуса)
-        _btnResume = root.Q<Button>("btn-resume");
-        _btnSettings = root.Q<Button>("btn-settings");
-        _btnLoadGame = root.Q<Button>("btn-load-game");
+        // 3. Кнопки главного меню
+        _btnResume = _screenMain?.Q<Button>("btn-resume");
+        _btnSettings = _screenMain?.Q<Button>("btn-settings");
+        _btnLoadGame = _screenMain?.Q<Button>("btn-load-game");
         _lastMainMenuButton = _btnResume;
 
         _btnSettings?.RegisterCallback<ClickEvent>(_ =>
@@ -74,8 +93,11 @@ public class LustrumMenuController : MonoBehaviour
             SwitchState(MenuState.LoadGame);
         });
 
-        root.Q<Button>("btn-quit")?.RegisterCallback<ClickEvent>(_ => Debug.Log("Quit clicked"));
-        root.Q<Button>("btn-back-hint")?.RegisterCallback<ClickEvent>(_ => SwitchState(MenuState.Main));
+        _screenMain?.Q<Button>("btn-quit")?.RegisterCallback<ClickEvent>(_ => Debug.Log("Quit clicked"));
+
+        // Кнопки Back в правом нижнем углу (ищем отдельно в каждом экране)
+        _screenSettings?.Q<Button>("btn-back-hint")?.RegisterCallback<ClickEvent>(_ => SwitchState(MenuState.Main));
+        _screenLoadGame?.Q<Button>("btn-back-hint")?.RegisterCallback<ClickEvent>(_ => SwitchState(MenuState.Main));
 
         // 4. Вкладки и контролы экрана Settings
         SetupTabs(root);
@@ -149,7 +171,6 @@ public class LustrumMenuController : MonoBehaviour
                 SetScreenVisible(_screenSettings, true, "screen--hidden-top");
                 SetScreenVisible(_screenLoadGame, false, "screen--hidden-bottom");
 
-                // Ищем именно текущую активную вкладку по классу
                 var activeTab = _screenSettings?.Q<Button>(className: "tab-btn--active");
                 FocusDelayed(activeTab);
                 break;
@@ -160,17 +181,99 @@ public class LustrumMenuController : MonoBehaviour
                 SetScreenVisible(_screenSettings, false, "screen--hidden-top");
                 SetScreenVisible(_screenLoadGame, true, "screen--hidden-bottom");
 
-                // Q() всегда берёт первый подходящий элемент — это и будет первая карточка
-                var firstSaveCard = _screenLoadGame?.Q<VisualElement>(className: "save-card");
-                FocusDelayed(firstSaveCard);
+                if (_slotsScroll != null)
+                    _slotsScroll.scrollOffset = Vector2.zero;
+
+                var firstSlot = _slotsScroll?.Q<Button>("save-slot");
+                FocusDelayed(firstSlot);
                 break;
+        }
+    }
+
+    private void PopulateSaveSlots()
+    {
+        if (_slotsScroll == null || saveSlotTemplate == null)
+        {
+            Debug.LogWarning("Не назначен slots-scroll или saveSlotTemplate!");
+            return;
+        }
+
+        _slotsScroll.Clear();
+
+        var mockSaves = new SaveSlotData[]
+        {
+            new SaveSlotData
+            {
+                Day = "DAY 2",
+                Location = "RAILWAY PLATFORM",
+                SaveType = "Autosave",
+                Date = "5/26/2026, 4:09 PM",
+                Preview = testSavePreview
+            },
+            new SaveSlotData
+            {
+                Day = "DAY 6",
+                Location = "FARMLAND",
+                SaveType = "Manual Save",
+                Date = "4/12/2026, 1:21 PM",
+                Preview = testSavePreview
+            }
+        };
+
+        for (int i = 0; i < totalSaveSlots; i++)
+        {
+            var instance = saveSlotTemplate.Instantiate();
+            var slotBtn = instance.Q<Button>("save-slot");
+            if (slotBtn == null) continue;
+
+            bool hasSave = i < mockSaves.Length;
+            int slotIndex = i + 1;
+            var titleLabel = slotBtn.Q<Label>("slot-title");
+
+            if (hasSave)
+            {
+                var data = mockSaves[i];
+                slotBtn.RemoveFromClassList("save-slot--empty");
+
+                if (titleLabel != null) titleLabel.text = $"CASE FILE {slotIndex}";
+
+                var dayLabel = slotBtn.Q<Label>("slot-day");
+                if (dayLabel != null) dayLabel.text = data.Day;
+
+                var locationLabel = slotBtn.Q<Label>("slot-location");
+                if (locationLabel != null) locationLabel.text = data.Location;
+
+                var typeLabel = slotBtn.Q<Label>("slot-type");
+                if (typeLabel != null) typeLabel.text = data.SaveType;
+
+                var dateLabel = slotBtn.Q<Label>("slot-date");
+                if (dateLabel != null) dateLabel.text = data.Date;
+
+                var preview = slotBtn.Q<VisualElement>("slot-preview");
+                if (preview != null && data.Preview != null)
+                    preview.style.backgroundImage = new StyleBackground(data.Preview);
+
+                slotBtn.clicked += () =>
+                {
+                    Debug.Log($"Загрузка сохранения: CASE FILE {slotIndex} ({data.Location})");
+                };
+            }
+            else
+            {
+                slotBtn.AddToClassList("save-slot--empty");
+
+                if (titleLabel != null) titleLabel.text = "EMPTY GAME";
+
+                slotBtn.focusable = false;
+            }
+
+            _slotsScroll.Add(slotBtn);
         }
     }
 
     private void SetupHoverFocus(VisualElement root)
     {
         root.Query<Button>().ForEach(RegisterHoverFocus);
-        root.Query<VisualElement>(className: "save-card").ForEach(RegisterHoverFocus);
     }
 
     private void RegisterHoverFocus(VisualElement el)
@@ -178,7 +281,6 @@ public class LustrumMenuController : MonoBehaviour
         if (el == null) return;
         el.RegisterCallback<PointerEnterEvent>(_ =>
         {
-            // Проверяем, что элемент активен и может принимать фокус
             if (el.focusable && el.enabledInHierarchy)
                 el.Focus();
         });
@@ -188,8 +290,6 @@ public class LustrumMenuController : MonoBehaviour
     {
         if (target == null) return;
 
-        // Задержка 30мс даёт экрану выйти из display: none перед установкой фокуса.
-        // Повторная проверка resolvedStyle защищает от быстрого спама кнопками.
         target.schedule.Execute(() =>
         {
             if (target.focusable && target.resolvedStyle.display != DisplayStyle.None)
@@ -203,7 +303,9 @@ public class LustrumMenuController : MonoBehaviour
 
         if (visible)
         {
+            screen.RemoveFromClassList("hidden");
             screen.style.display = DisplayStyle.Flex;
+
             if (instant)
             {
                 screen.RemoveFromClassList("screen--hidden-top");
@@ -221,6 +323,7 @@ public class LustrumMenuController : MonoBehaviour
         else
         {
             screen.AddToClassList(hiddenClass);
+
             if (instant)
             {
                 screen.style.display = DisplayStyle.None;
@@ -257,22 +360,19 @@ public class LustrumMenuController : MonoBehaviour
         }
     }
 
-private void BindSlider(Slider slider, Label valueLabel, float step = 0.1f)
-{
-    if (slider == null || valueLabel == null) return;
-
-    valueLabel.text = slider.value.ToString("0.0", CultureInfo.InvariantCulture);
-
-    slider.RegisterValueChangedCallback(evt =>
+    private void BindSlider(Slider slider, Label valueLabel, float step = 0.1f)
     {
-        // Округляем значение до ближайшего шага (0.1, 0.2, 0.3 ... 1.0)
-        float snapped = Mathf.Round(evt.newValue / step) * step;
+        if (slider == null || valueLabel == null) return;
 
-        // Переставляем бегунок и красную полоску на ровное деление
-        slider.SetValueWithoutNotify(snapped);
-        valueLabel.text = snapped.ToString("0.0", CultureInfo.InvariantCulture);
-    });
-}
+        valueLabel.text = slider.value.ToString("0.0", CultureInfo.InvariantCulture);
+
+        slider.RegisterValueChangedCallback(evt =>
+        {
+            float snapped = Mathf.Round(evt.newValue / step) * step;
+            slider.SetValueWithoutNotify(snapped);
+            valueLabel.text = snapped.ToString("0.0", CultureInfo.InvariantCulture);
+        });
+    }
 
     private void SetTextSize(bool isNormal)
     {

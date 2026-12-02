@@ -225,7 +225,6 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
-    opacity: 0.4;
 }
 
 .save-slot--empty .slot-info {
@@ -234,6 +233,26 @@
     margin-top: 32px;
     padding-left: 40px;
     padding-right: 40px;
+    display: none;
+}
+
+.save-slot--empty .slot-meta-row {
+    background-image: url("project://database/Assets/UI/Assets/Frames/SavesBGPanel.png?fileID=362237086&guid=5bf56ea27606545cfb47cf8c70b63ad3&type=3#SavesBGPanel_2");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 480px;
+    height: 640px;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: auto;
+    align-content: auto;
+    margin-top: 0;
+    margin-right: 24px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
     display: none;
 }
 
@@ -263,7 +282,6 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
-    opacity: 0.4;
 }
 
 .save-slot--empty:focus {
@@ -283,23 +301,6 @@
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
-    opacity: 0.4;
-}
-
-.save-slot--empty:hover .slot-star {
-    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
-    width: 64px;
-    height: 64px;
-    -unity-background-scale-mode: scale-to-fit;
-    background-size: 64px 64px;
-    position: absolute;
-    bottom: 0;
-    display: flex;
-    transition-property: opacity;
-    transition-duration: 0.12s;
-    transition-timing-function: ease;
-    transition-delay: 0s;
-    opacity: 0;
 }
 
 .save-slot--empty:focus .slot-star {
@@ -318,7 +319,27 @@
     opacity: 0;
 }
 
+.save-slot--empty:hover .slot-star {
+    background-image: url("project://database/Assets/UI/Assets/Icons/Star.png?fileID=21300000&guid=1f9005f6d49324f9391c616d09504599&type=3#Star");
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-size: 64px 64px;
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    transition-property: opacity;
+    transition-duration: 0.12s;
+    transition-timing-function: ease;
+    transition-delay: 0s;
+    opacity: 0;
+}
+
 .load-screen {
+}
+
+.load-screen .hint-text {
+    color: var(--color-white_2);
 }
 
 .load-title {
@@ -339,4 +360,5 @@
 
 .slots-scroll {
     margin-left: 220px;
+    padding-left: 0;
 }

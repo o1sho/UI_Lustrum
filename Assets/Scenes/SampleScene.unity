@@ -192,6 +192,9 @@ MonoBehaviour:
   settingsY: 26.5
   loadGameY: -25
   cameraSmoothTime: 0.25
+  saveSlotTemplate: {fileID: 9197481963319205126, guid: 219db31612e524089a6dbad46bebe259, type: 3}
+  testSavePreview: {fileID: 0}
+  totalSaveSlots: 10
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
