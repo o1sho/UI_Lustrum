@@ -1,4 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="ConfirmModal" src="project://database/Assets/UI/Components/ConfirmModal.uxml?fileID=9197481963319205126&amp;guid=53c2a476fd5d64633a9bf817a049ea8d&amp;type=3#ConfirmModal"/>
     <ui:Template name="LoadGameView" src="project://database/Assets/UI/Components/LoadGameView.uxml?fileID=9197481963319205126&amp;guid=75d62a1e5c3e74d71bae27a3ba4d0189&amp;type=3#LoadGameView"/>
     <ui:Template name="MainMenuView" src="project://database/Assets/UI/Components/MainMenuView.uxml?fileID=9197481963319205126&amp;guid=3d30b097ded2d4ef8be0347be8326305&amp;type=3#MainMenuView"/>
     <ui:Template name="SettingsView" src="project://database/Assets/UI/Components/SettingsView.uxml?fileID=9197481963319205126&amp;guid=b7259df50c64140f6991c0f2067b1b68&amp;type=3#SettingsView"/>
@@ -6,5 +7,6 @@
         <ui:Instance template="MainMenuView" name="screen-main" class="screen"/>
         <ui:Instance template="SettingsView" name="screen-settings" class="screen screen--hidden-top"/>
         <ui:Instance template="LoadGameView" name="screen-load-game" class="screen screen--hidden-bottom"/>
+        <ui:Instance template="ConfirmModal" name="view-modal" picking-mode="Ignore" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
     </ui:VisualElement>
 </ui:UXML>

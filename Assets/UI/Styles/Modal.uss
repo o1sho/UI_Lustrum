@@ -1,0 +1,167 @@
+VisualElement {
+}
+
+.modal-overlay {
+    flex-grow: 1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-black_1);
+    justify-content: center;
+    align-items: center;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.modal-overlay--hidden {
+    flex-grow: 1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-black_1);
+    justify-content: center;
+    align-items: center;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+    opacity: 0;
+}
+
+.modal-box {
+    background-image: url("project://database/Assets/UI/Assets/Frames/ModalBG.png?fileID=21300000&guid=4dee7dc87ad094ec684e0e0f2ff0906b&type=3#ModalBG");
+    -unity-background-scale-mode: stretch-to-fill;
+    width: 904px;
+    height: 330px;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    opacity: 1;
+}
+
+.modal-title {
+    font-size: 28px;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    -unity-text-align: middle-center;
+    color: var(--color-white_2);
+    margin-top: 100px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+.modal-message {
+    margin-top: 48px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/IBMPlexSansItalic%20SDF.asset?fileID=11400000&guid=54323076457f145848f307825a423876&type=2#IBMPlexSansItalic SDF");
+    font-size: 18px;
+    color: var(--color-gray_1);
+    align-self: center;
+    justify-content: center;
+}
+
+.modal-actions {
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    margin-top: 48px;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    flex-direction: row;
+    justify-content: center;
+    align-content: center;
+}
+
+.modal-btn {
+    margin-top: 0;
+    margin-right: 14px;
+    margin-bottom: 0;
+    margin-left: 14px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 40px;
+    color: var(--color-beige);
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    width: 304px;
+    height: 56px;
+}
+
+.modal-btn:hover {
+    margin-top: 0;
+    margin-right: 14px;
+    margin-bottom: 0;
+    margin-left: 14px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 40px;
+    color: var(--color-white_1);
+    background-color: var(--color-red-hover-focused);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    width: 304px;
+    height: 56px;
+}
+
+.modal-btn:focus {
+    margin-top: 0;
+    margin-right: 14px;
+    margin-bottom: 0;
+    margin-left: 14px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    -unity-font-definition: url("project://database/Assets/UI/Assets/Fonts/RodchenkoBold%20SDF.asset?fileID=11400000&guid=bbda2d78f2afa44338e007e346db838e&type=2#RodchenkoBold SDF");
+    font-size: 40px;
+    color: var(--color-white_1);
+    background-color: var(--color-red-hover-focused);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    width: 304px;
+    height: 56px;
+}

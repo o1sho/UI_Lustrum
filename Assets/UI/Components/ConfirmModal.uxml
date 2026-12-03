@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/Modal.uss?fileID=7433441132597879392&amp;guid=4e28ad5622280415a93fc02c97d8ab12&amp;type=3#Modal"/>
+    <ui:VisualElement name="modal-overlay" class="modal-overlay">
+        <ui:VisualElement name="modal-box" class="modal-box">
+            <ui:Label text="RESET ALL SETTINGS?" name="modal-title" class="modal-title"/>
+            <ui:VisualElement name="modal-actions" class="modal-actions">
+                <ui:Button text="CANSEL" name="btn-modal-cancel" class="modal-btn"/>
+                <ui:Button text="RESET" name="btn-modal-confirm" class="modal-btn"/>
+            </ui:VisualElement>
+            <ui:Label text="All settings will be reset to their defaults." name="modal-message" class="modal-message"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
